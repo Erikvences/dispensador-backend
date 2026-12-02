@@ -1,14 +1,17 @@
 package com.utsem.app.dto;
 
 import java.time.LocalDateTime;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 public class SesionResponse {
 
     private boolean success = true;
     private String mensaje;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime timestamp = LocalDateTime.now();
     private String tokenQR;
     private Double litros;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime fechaExpiracion;
     private String estado;
     private String motivo;
