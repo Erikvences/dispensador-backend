@@ -42,9 +42,11 @@ public class CorreoService {
                     + "Vence en " + minutosVigencia + " minutos. "
                     + "Si no solicitaste este código, ignora este mensaje.");
             sender.send(mensaje);
+            log.info("Correo de verificación enviado exitosamente a: {}", destino);
             return true;
         } catch (Exception ex) {
-            log.error("No se pudo enviar el correo de verificación: {}", ex.getClass().getSimpleName());
+            log.error("No se pudo enviar el correo de verificación a {}: {} - {}", 
+                destino, ex.getClass().getSimpleName(), ex.getMessage());
             return false;
         }
     }
