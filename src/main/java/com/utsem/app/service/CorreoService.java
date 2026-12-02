@@ -22,32 +22,9 @@ public class CorreoService {
         this.remitente = remitente;
     }
 
-    /** Envía el código de verificación. Nunca registra el código ni credenciales. */
+    /** Email verification disabled - users register directly as verified */
     public boolean enviarCodigoVerificacion(String destino, String codigo, int minutosVigencia) {
-        JavaMailSender sender = mailSender.getIfAvailable();
-
-        if (sender == null) {
-            log.warn("Correo no configurado. Email verification skipped.");
-            return true;  // No bloquea si no hay configuración
-        }
-
-        try {
-            SimpleMailMessage mensaje = new SimpleMailMessage();
-            if (!remitente.isBlank()) {
-                mensaje.setFrom(remitente);
-            }
-            mensaje.setTo(destino);
-            mensaje.setSubject("Código de verificación - Dispensador UTSEM");
-            mensaje.setText("Tu código de verificación es: " + codigo + "\n\n"
-                    + "Vence en " + minutosVigencia + " minutos. "
-                    + "Si no solicitaste este código, ignora este mensaje.");
-            sender.send(mensaje);
-            log.info("Correo de verificación enviado exitosamente a: {}", destino);
-            return true;
-        } catch (Exception ex) {
-            log.warn("No se pudo enviar correo a {}, pero continuamos: {}", 
-                destino, ex.getMessage());
-            return true;  // No bloquea aunque falle el email
-        }
+        log.debug("Email verification is disabled. User will be registered as verified.");
+        return true;
     }
 }

@@ -59,7 +59,7 @@ public class VerificacionCorreoService {
         this.correoService = correoService;
     }
 
-    /** Registro de visitante pendiente de verificar. Respuesta siempre genérica. */
+    /** Registro de visitante - Direct creation without email verification */
     @Transactional
     public RegistroUsuarioResponse registrarPendiente(String nombre, String apePat, String apeMat,
             String correoCrudo, String passwordHash) {
@@ -67,18 +67,24 @@ public class VerificacionCorreoService {
         String correo = normalizar(correoCrudo);
 
         Optional<Usuario> existente = usuarioRepository.findByCorreo(correo);
-        if (existente.isPresent() && !esVisitanteSinVerificar(existente.get())) {
-            return respuestaGenerica();
+        if (existente.isPresent()) {
+            return new RegistroUsuarioResponse(false, "El correo ya está registrado.");
         }
 
-        VerificacionCorreo datos = new VerificacionCorreo();
-        datos.setNombreusu(nombre);
-        datos.setApepatusu(apePat);
-        datos.setApematusu(apeMat);
-        datos.setPasswordHash(passwordHash);
+        // Create user directly as verified (email verification disabled)
+        Usuario usuario = new Usuario();
+        usuario.setClvUsuario(UUID.randomUUID().toString().substring(0, 10).toUpperCase());
+        usuario.setNombreusu(nombre);
+        usuario.setApepatusu(apePat);
+        usuario.setApematusu(apeMat);
+        usuario.setCorreo(correo);
+        usuario.setContrasenausu(passwordHash);
+        usuario.setClvRol("ROL003");  // Visitante
+        usuario.setEstadousu("ACTIVO");
+        usuario.setCorreoVerificado(true);  // Directly verified
 
-        emitirCodigo(correo, datos);
-        return respuestaGenerica();
+        usuarioRepository.save(usuario);
+        return new RegistroUsuarioResponse(true, "Visitante registrado correctamente.");
     }
 
     /** Reenvío de código. Invalida el anterior. Respuesta siempre genérica. */
