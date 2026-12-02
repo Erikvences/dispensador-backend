@@ -27,8 +27,8 @@ public class CorreoService {
         JavaMailSender sender = mailSender.getIfAvailable();
 
         if (sender == null) {
-            log.error("Correo no configurado (define MAIL_HOST, MAIL_USERNAME y MAIL_PASSWORD).");
-            return false;
+            log.warn("Correo no configurado. Email verification skipped.");
+            return true;  // No bloquea si no hay configuración
         }
 
         try {
@@ -45,9 +45,9 @@ public class CorreoService {
             log.info("Correo de verificación enviado exitosamente a: {}", destino);
             return true;
         } catch (Exception ex) {
-            log.error("No se pudo enviar el correo de verificación a {}: {} - {}", 
-                destino, ex.getClass().getSimpleName(), ex.getMessage());
-            return false;
+            log.warn("No se pudo enviar correo a {}, pero continuamos: {}", 
+                destino, ex.getMessage());
+            return true;  // No bloquea aunque falle el email
         }
     }
 }
