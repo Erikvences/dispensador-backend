@@ -20,7 +20,7 @@ public class Usuario {
     @Column(length = 50, nullable = false)
     private String apematusu;
 
-    @Column(length = 20, nullable = false, unique = true)
+    @Column(length = 20, nullable = true, unique = true)
     private String matriculausu;
 
     @JsonIgnore
