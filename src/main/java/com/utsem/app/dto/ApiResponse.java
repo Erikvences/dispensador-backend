@@ -1,0 +1,50 @@
+package com.utsem.app.dto;
+
+import java.time.LocalDateTime;
+
+public class ApiResponse {
+
+    private boolean success;
+    private String message;
+    private LocalDateTime timestamp = LocalDateTime.now();
+
+    public ApiResponse() {
+    }
+
+    public ApiResponse(boolean success, String message) {
+        this.success = success;
+        this.message = message;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public String getMensaje() {
+        return message;
+    }
+
+    public void setMensaje(String mensaje) {
+        this.message = mensaje;
+    }
+
+    public LocalDateTime getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
+    }
+}
