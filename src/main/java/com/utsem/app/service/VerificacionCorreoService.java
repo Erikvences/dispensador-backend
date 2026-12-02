@@ -170,7 +170,7 @@ public class VerificacionCorreoService {
      * Elimina solo filas de verificacion_correo (códigos y registros pendientes) con más de
      * 24 h. Nunca borra usuarios; las cuentas verificadas y sus registros no se ven afectados.
      */
-    @Scheduled(fixedDelay = 3_600_000, initialDelay = 60_000)
+    // @Scheduled(fixedDelay = 3_600_000, initialDelay = 60_000)
     @Transactional
     public void limpiarVerificacionesVencidas() {
         repository.eliminarAnterioresA(LocalDateTime.now().minusHours(HORAS_RETENCION));
