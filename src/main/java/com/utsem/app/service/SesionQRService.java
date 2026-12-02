@@ -1,5 +1,6 @@
 package com.utsem.app.service;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -147,8 +148,8 @@ public class SesionQRService {
         nueva.setClvSesion(UUID.randomUUID().toString().substring(0, 10));
         nueva.setTokenQR(GeneradorClaves.generarTokenQR());
         nueva.setLitros(redondearLitros(request.getLitros()));
-        nueva.setFechaCreacion(LocalDateTime.now());
-        nueva.setFechaExpiracion(LocalDateTime.now().plusMinutes(2));
+        nueva.setFechaCreacion(Instant.now());
+        nueva.setFechaExpiracion(Instant.now().plusSeconds(120));
         nueva.setEstado("ACTIVA");
         nueva.setClvUsuario(request.getClvUsuario());
         nueva.setClvDispensador(DISPENSADOR_DEFAULT);

@@ -1,18 +1,16 @@
 package com.utsem.app.dto;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 public class SesionResponse {
 
     private boolean success = true;
     private String mensaje;
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime timestamp = LocalDateTime.now();
+    private Instant timestamp = Instant.now();
     private String tokenQR;
     private Double litros;
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
-    private LocalDateTime fechaExpiracion;
+    private Instant fechaExpiracion;
     private String estado;
     private String motivo;
 
@@ -43,11 +41,11 @@ public class SesionResponse {
         this.mensaje = message;
     }
 
-    public LocalDateTime getTimestamp() {
+    public Instant getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(LocalDateTime timestamp) {
+    public void setTimestamp(Instant timestamp) {
         this.timestamp = timestamp;
     }
 
@@ -67,11 +65,11 @@ public class SesionResponse {
         this.litros = litros;
     }
 
-    public LocalDateTime getFechaExpiracion() {
+    public Instant getFechaExpiracion() {
         return fechaExpiracion;
     }
 
-    public void setFechaExpiracion(LocalDateTime fechaExpiracion) {
+    public void setFechaExpiracion(Instant fechaExpiracion) {
         this.fechaExpiracion = fechaExpiracion;
     }
 

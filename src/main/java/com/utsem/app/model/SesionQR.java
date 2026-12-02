@@ -1,5 +1,6 @@
 package com.utsem.app.model;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
@@ -19,10 +20,10 @@ public class SesionQR {
     private Double litros;
 
     @Column(nullable = false)
-    private LocalDateTime fechaCreacion;
+    private Instant fechaCreacion;
 
     @Column(nullable = false)
-    private LocalDateTime fechaExpiracion;
+    private Instant fechaExpiracion;
 
     @Column(length = 20, nullable = false)
     private String estado;
@@ -60,19 +61,19 @@ public class SesionQR {
         this.litros = litros;
     }
 
-    public LocalDateTime getFechaCreacion() {
+    public Instant getFechaCreacion() {
         return fechaCreacion;
     }
 
-    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+    public void setFechaCreacion(Instant fechaCreacion) {
         this.fechaCreacion = fechaCreacion;
     }
 
-    public LocalDateTime getFechaExpiracion() {
+    public Instant getFechaExpiracion() {
         return fechaExpiracion;
     }
 
-    public void setFechaExpiracion(LocalDateTime fechaExpiracion) {
+    public void setFechaExpiracion(Instant fechaExpiracion) {
         this.fechaExpiracion = fechaExpiracion;
     }
 
